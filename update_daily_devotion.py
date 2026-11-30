@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, date
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from typing import Any, Dict, List, Optional
-from scripts.feed_io import read_array
+from scripts.feed_io import read_array, normalize_display_paragraphs
 from scripts.liturgical_calendar import sunday_cycle, weekday_cycle
 from scripts.saints_feed import select_saint, reflection
 from scripts.validate_publication import validate_rows
@@ -191,7 +191,7 @@ def clean_keys(entry: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def prepare_entry(source: dict, saint_path=None) -> dict:
-    entry = dict(source)
+    entry = normalize_display_paragraphs(dict(source))
     saint = select_saint(entry["date"], saint_path)
     entry["saintReflection"] = reflection(saint)
     entry = clean_keys(entry)
