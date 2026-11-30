@@ -25,7 +25,7 @@ if __package__ in (None, ""):
 from scripts.liturgical_calendar import first_sunday_of_advent, sunday_cycle, weekday_cycle
 from scripts.saints_feed import select_saint, reflection
 from scripts.validate_publication import validate_rows
-from scripts.feed_io import read_array, write_json
+from scripts.feed_io import read_array, write_json, normalize_display_paragraphs
 
 # ===== Config =====
 APP_TZ = os.getenv("APP_TZ", "America/New_York")
@@ -572,6 +572,7 @@ def build_day_payload(date: dt.date) -> Dict[str, Any]:
         tags.insert(0, saint_name)
         
     out["tags"] = [str(t).strip().lower().replace(" ", "-")[:32] for t in tags][:12]
+    normalize_display_paragraphs(out)
     validate_rows([out], expected_dates=[iso])
     return out
 
