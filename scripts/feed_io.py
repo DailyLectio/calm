@@ -28,3 +28,17 @@ def write_json(path: Path, data):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
+
+
+def normalize_display_paragraphs(entry):
+    """Keep Reflect and Prayer as single paragraphs for feed consumers.
+
+    Preserve word order and punctuation; paragraph separators and unusual
+    whitespace must not become separate text runs in the consuming layout.
+    Deep Dive and the reviewed saint profile retain their own formatting.
+    """
+    for field in ("dailyPrayer", "theologicalSynthesis"):
+        value = entry.get(field)
+        if isinstance(value, str):
+            entry[field] = " ".join(value.split())
+    return entry
